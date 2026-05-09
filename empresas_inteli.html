@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Empresas Contratantes — Inteli</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Platypi:wght@400;700&family=Manrope:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap');
+
+:root{
+  --roxo:#2e2640; --coral:#ff4545; --bg:#e6eaeb; --bg-card:#ffffff;
+  --cinza-medio:#caced6; --cinza-escuro:#b2b6bf;
+  --corpo:#3a3a4a; --secundario:#757575;
+  --font-title:'Platypi',Georgia,serif;
+  --font-main:'Manrope',Arial,sans-serif;
+  --font-mono:'Space Mono',monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:var(--font-main);font-size:14px;color:var(--corpo);background:var(--bg);line-height:1.5;}
+.page{max-width:1200px;margin:0 auto;padding:32px 40px 60px;}
+
+.header{background:var(--roxo);padding:36px 40px;border-radius:12px;margin-bottom:24px;position:relative;overflow:hidden;}
+.header-content{display:flex;justify-content:space-between;align-items:flex-start;gap:32px;position:relative;z-index:2;}
+.header-text{flex:1;}
+.label-mono{font-family:var(--font-mono);font-size:11px;font-weight:700;color:var(--coral);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:8px;}
+h1{font-family:var(--font-title);font-size:40px;font-weight:700;color:#fff;line-height:1.1;margin-bottom:12px;letter-spacing:-0.01em;}
+.subtitle{font-size:15px;color:#d0d0d8;max-width:640px;line-height:1.5;}
+.accent-bar{width:80px;height:3px;background:var(--coral);margin:16px 0 14px;}
+.logo-wrap{flex-shrink:0;padding-top:4px;}
+.logo-wrap svg{height:48px;width:auto;}
+.geom{position:absolute;bottom:-20px;right:-20px;width:160px;height:160px;opacity:0.15;z-index:1;}
+
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:24px;}
+.stat-card{background:var(--bg-card);padding:20px 24px;border-radius:10px;border-left:3px solid var(--coral);}
+.stat-num{font-family:var(--font-title);font-size:36px;font-weight:700;color:var(--roxo);line-height:1;margin-bottom:6px;}
+.stat-label{font-family:var(--font-mono);font-size:11px;font-weight:700;color:var(--secundario);text-transform:uppercase;letter-spacing:0.05em;}
+
+/* TABS */
+.tabs{display:flex;gap:4px;background:var(--bg-card);padding:4px;border-radius:10px;margin-bottom:24px;width:fit-content;border:1px solid var(--cinza-medio);}
+.tab{padding:10px 22px;border:none;background:transparent;font-family:var(--font-main);font-weight:600;font-size:14px;color:var(--secundario);cursor:pointer;border-radius:7px;transition:all 0.15s;letter-spacing:0.01em;}
+.tab:hover{color:var(--roxo);}
+.tab.active{background:var(--roxo);color:#fff;}
+.tab .count{font-family:var(--font-mono);font-size:11px;margin-left:8px;opacity:0.8;}
+
+.view{display:none;}
+.view.active{display:block;}
+
+.letter-section,.sector-section{margin-bottom:28px;}
+.letter-header,.sector-header{display:flex;align-items:center;gap:14px;margin-bottom:14px;padding-bottom:8px;border-bottom:2px solid var(--cinza-medio);}
+.letter-mark{font-family:var(--font-title);font-size:32px;font-weight:700;color:var(--coral);line-height:1;width:42px;text-align:center;}
+.sector-badge{display:inline-flex;align-items:center;padding:6px 12px;border-radius:6px;font-family:var(--font-mono);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:#fff;}
+.letter-meta,.sector-meta{font-family:var(--font-mono);font-size:11px;font-weight:700;color:var(--secundario);text-transform:uppercase;letter-spacing:0.05em;}
+.sector-section{border-left:3px solid;padding-left:14px;margin-left:-14px;}
+
+.companies{display:grid;grid-template-columns:repeat(2,1fr);gap:8px 20px;}
+.company{background:var(--bg-card);padding:10px 14px;border-radius:6px;border-left:2px solid var(--cinza-medio);display:flex;flex-direction:column;gap:2px;transition:all 0.15s;}
+.company:hover{border-left-color:var(--coral);transform:translateX(2px);}
+.company-name{font-size:13px;font-weight:600;color:var(--roxo);line-height:1.3;}
+.company-site{font-family:var(--font-mono);font-size:10.5px;color:var(--secundario);word-break:break-all;line-height:1.3;}
+.company-note{font-size:10.5px;color:#9090a0;font-style:italic;line-height:1.3;}
+
+/* Sector tag inside alphabetical view */
+.sector-tag{display:inline-block;padding:1px 6px;border-radius:3px;font-family:var(--font-mono);font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:0.04em;color:#fff;margin-top:3px;align-self:flex-start;}
+
+.footer{margin-top:48px;padding-top:20px;border-top:1px solid var(--cinza-medio);display:flex;justify-content:space-between;align-items:center;font-size:11px;color:var(--cinza-escuro);font-family:var(--font-mono);text-transform:uppercase;letter-spacing:0.05em;}
+
+@media (max-width:768px){
+  .companies{grid-template-columns:1fr;}
+  .stats{grid-template-columns:repeat(2,1fr);}
+  .header-content{flex-direction:column-reverse;}
+  h1{font-size:30px;}
+  .tabs{width:100%;}
+  .tab{flex:1;text-align:center;}
+}
+@media print{
+  body{background:#fff;}
+  .tabs{display:none;}
+  .view{display:block !important;}
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+<div class="header">
+  <svg class="geom" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+    <polygon points="100,30 170,70 170,130 100,90" fill="#89cea5"/>
+    <polygon points="100,30 30,70 30,130 100,90" fill="#90a5e5"/>
+    <polygon points="30,130 100,90 170,130 100,170" fill="#ff4545"/>
+  </svg>
+  <div class="header-content">
+    <div class="header-text">
+      <div class="label-mono">Relatório institucional</div>
+      <h1>Empresas que já contrataram alunos do Inteli</h1>
+      <div class="accent-bar"></div>
+      <p class="subtitle">Lista consolidada com nomes de marca conhecidos. Empresas duplicadas e entidades irmãs (UBS, Atvos/Brenco etc.) foram unificadas. Use as abas para alternar entre visão alfabética e por setor.</p>
+    </div>
+    <div class="logo-wrap"><svg width="99" height="54" viewBox="0 0 99 54" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="inteli">
+<g><path d="M75.0342 31.7718C75.7877 31.7718 76.3986 30.9007 76.3986 29.8261C76.3986 28.7515 75.7877 27.8804 75.0342 27.8804C74.2808 27.8804 73.6699 28.7515 73.6699 29.8261C73.6699 30.9007 74.2808 31.7718 75.0342 31.7718Z" fill="#FF4545"/>
+<path d="M1.36432 31.7718C2.11782 31.7718 2.72865 30.9007 2.72865 29.8261C2.72865 28.7515 2.11782 27.8804 1.36432 27.8804C0.610829 27.8804 0 28.7515 0 29.8261C0 30.9007 0.610829 31.7718 1.36432 31.7718Z" fill="#FF4545"/>
+<path d="M2.46385 35.6479H0.261719V53.7349H2.46385V35.6479Z" fill="#FFFFFF"/>
+<path d="M8.29395 36.6691C9.812 36.0244 12.5099 35.3413 15.7382 35.3413C20.0656 35.3413 23.0671 36.7843 23.0671 42.5446V53.7315H20.8649V42.583C20.8649 38.1467 18.7781 37.4252 15.7382 37.4252C13.4592 37.4252 11.8258 37.7667 10.4961 38.2963V53.7276H8.29395V36.6653V36.6691Z" fill="#FFFFFF"/>
+<path d="M28.2979 28.0957H30.5V35.6483H38.0941V37.7321H30.5V47.4414C30.5 50.9299 32.0565 51.9162 34.3355 51.9162C35.8535 51.9162 37.4869 51.5746 38.5514 51.045L38.8935 53.0944C37.7559 53.624 36.0457 54.0039 34.3739 54.0039C30.842 54.0039 28.2979 52.2961 28.2979 47.4453V28.0995V28.0957Z" fill="#FFFFFF"/>
+<path d="M57.2098 45.5802H44.4505V45.7337C44.4505 50.1317 46.8794 51.9508 50.8302 51.9508C53.0323 51.9508 55.196 51.3828 56.6026 50.623L56.9062 52.6723C55.1614 53.5434 53.0708 54.0001 50.7918 54.0001C45.0962 54.0001 42.21 51.1564 42.21 44.6707C42.21 39.5129 44.0701 35.3413 49.9578 35.3413C54.6657 35.3413 57.5135 37.997 57.5135 43.1894C57.5135 43.9876 57.4366 44.8588 57.2098 45.5802M44.4505 43.6461H55.4228V43.458C55.4228 39.06 53.2206 37.3523 49.9155 37.3523C46.6104 37.3523 44.4467 39.06 44.4467 43.458V43.6461H44.4505Z" fill="#FFFFFF"/>
+<path d="M62.3447 28.061H64.5469V48.5773C64.5469 51.1946 65.4193 51.8777 66.749 51.8777C67.5099 51.8777 68.0787 51.7625 68.5322 51.5361L68.8743 53.5471C68.3785 53.7735 67.6598 53.927 66.6721 53.927C64.2048 53.927 62.3447 52.6759 62.3447 48.8459V28.0649V28.061Z" fill="#FFFFFF"/>
+<path d="M76.1377 35.6479H73.9355V53.7349H76.1377V35.6479Z" fill="#FFFFFF"/></g></svg></div>
+  </div>
+</div>
+
+<div class="stats">
+  <div class="stat-card"><div class="stat-num" id="total">—</div><div class="stat-label">Empresas únicas</div></div>
+  <div class="stat-card"><div class="stat-num" id="letras">—</div><div class="stat-label">Letras</div></div>
+  <div class="stat-card"><div class="stat-num" id="setores">—</div><div class="stat-label">Setores</div></div>
+  <div class="stat-card"><div class="stat-num">2</div><div class="stat-label">Visões</div></div>
+</div>
+
+<div class="tabs">
+  <button class="tab active" data-view="alpha">Alfabética <span class="count" id="alphaCount"></span></button>
+  <button class="tab" data-view="sector">Por Setor <span class="count" id="sectorCount"></span></button>
+</div>
+
+<div class="view active" id="view-alpha"></div>
+<div class="view" id="view-sector"></div>
+
+<div class="footer">
+  <div>Inteli — Instituto de Tecnologia e Liderança</div>
+  <div>Lista consolidada · sem repetições · nomes de marca</div>
+</div>
+</div>
+
+<script>
+const empresas = [{"n": "99", "s": "99app.com", "sec": "Mobilidade & Logística", "note": ""}, {"n": "ABC Brasil", "s": "abcbrasil.com.br", "sec": "Bancos", "note": "Banco ABC Brasil"}, {"n": "Accenture", "s": "accenture.com/br-pt", "sec": "Consultoria", "note": ""}, {"n": "Action Brands", "s": "actionbrandslatam.com", "sec": "Varejo & E-commerce", "note": "Esportivo"}, {"n": "Advisia", "s": "advisia.com", "sec": "Consultoria", "note": "Analytics"}, {"n": "Afluente Art Editora", "s": "afluente.art", "sec": "Telecomunicações & Mídia", "note": ""}, {"n": "A Gazeta", "s": "agazeta.com.br", "sec": "Telecomunicações & Mídia", "note": "ES"}, {"n": "Agility Networks", "s": "somosagility.com.br", "sec": "Tecnologia & Software", "note": ""}, {"n": "Agrominas", "s": "agrominas.com", "sec": "Indústria & Energia", "note": "Fertilizantes"}, {"n": "AK Networks", "s": "aknetworks.com.br", "sec": "Tecnologia & Software", "note": ""}, {"n": "Alvarez & Marsal", "s": "alvarezandmarsal.com", "sec": "Consultoria", "note": ""}, {"n": "Amazon", "s": "amazon.com.br", "sec": "Varejo & E-commerce", "note": ""}, {"n": "Ambev", "s": "ambev.com.br", "sec": "Bens de Consumo", "note": ""}, {"n": "Ame Sua Mente", "s": "amesuamente.org.br", "sec": "Governo, ONGs & Outros", "note": "Instituto"}, {"n": "Anjos do Brasil", "s": "anjosdobrasil.net", "sec": "Investimentos & Asset Mgmt", "note": "Investimento anjo"}, {"n": "APRIX", "s": "aprix.com.br", "sec": "Tecnologia & Software", "note": ""}, {"n": "Arqia", "s": "arqia.com.br", "sec": "Investimentos & Asset Mgmt", "note": ""}, {"n": "Assembleia Legislativa SP", "s": "al.sp.gov.br", "sec": "Governo, ONGs & Outros", "note": "Estado de SP"}, {"n": "Atos", "s": "atos.net", "sec": "Tecnologia & Software", "note": ""}, {"n": "Atvos", "s": "atvos.com", "sec": "Indústria & Energia", "note": "Bioenergia · ex-Brenco"}, {"n": "Audax Group", "s": "audaxgroup.com", "sec": "Investimentos & Asset Mgmt", "note": ""}, {"n": "Azul", "s": "voeazul.com.br", "sec": "Mobilidade & Logística", "note": "Linhas Aéreas"}, {"n": "Balzani", "s": "balzani.it", "sec": "Bens de Consumo", "note": ""}, {"n": "Bank of America", "s": "bankofamerica.com", "sec": "Bancos", "note": "Merrill Lynch"}, {"n": "BCG", "s": "bcg.com", "sec": "Consultoria", "note": "Boston Consulting Group"}, {"n": "Beaver", "s": "beaver.la", "sec": "Tecnologia & Software", "note": ""}, {"n": "Boehringer Ingelheim", "s": "boehringer-ingelheim.com.br", "sec": "Saúde & Farmacêutico", "note": ""}, {"n": "BR Partners", "s": "brpartners.com.br", "sec": "Bancos", "note": "Investimento"}, {"n": "Braskem", "s": "braskem.com", "sec": "Indústria & Energia", "note": "Petroquímica"}, {"n": "Brex", "s": "brex.com", "sec": "Fintech & Pagamentos", "note": ""}, {"n": "BTG Pactual", "s": "btgpactual.com", "sec": "Bancos", "note": ""}, {"n": "B.Side Investimentos", "s": "bsideinvestimentos.com.br", "sec": "Investimentos & Asset Mgmt", "note": "razão BSWM"}, {"n": "C6 Bank", "s": "c6bank.com.br", "sec": "Bancos", "note": ""}, {"n": "Camicado", "s": "camicado.com.br", "sec": "Varejo & E-commerce", "note": "razão MAXMIX"}, {"n": "Casa dos Ventos", "s": "casadosventos.com.br", "sec": "Indústria & Energia", "note": "Energia eólica"}, {"n": "CDR / Cordier Investimentos", "s": "cordierinvestimentos.com.br", "sec": "Investimentos & Asset Mgmt", "note": ""}, {"n": "Cia de Talentos", "s": "ciadetalentos.com.br", "sec": "Consultoria", "note": "RH"}, {"n": "Cielo", "s": "cielo.com.br", "sec": "Fintech & Pagamentos", "note": ""}, {"n": "CI&T", "s": "ciandt.com", "sec": "Tecnologia & Software", "note": ""}, {"n": "Citrino Ventures", "s": "citrino.vc", "sec": "Investimentos & Asset Mgmt", "note": "Venture Capital"}, {"n": "Cloudwalk", "s": "cloudwalk.io", "sec": "Fintech & Pagamentos", "note": ""}, {"n": "Cobasi", "s": "cobasi.com.br", "sec": "Varejo & E-commerce", "note": "Pet"}, {"n": "Cogny", "s": "cogny.io", "sec": "Tecnologia & Software", "note": ""}, {"n": "Cogtive", "s": "cogtive.com", "sec": "Tecnologia & Software", "note": "Indústria 4.0"}, {"n": "Comgás", "s": "comgas.com.br", "sec": "Indústria & Energia", "note": "Gás natural"}, {"n": "Compra Agora", "s": "compra-agora.com", "sec": "Varejo & E-commerce", "note": ""}, {"n": "Constellation", "s": "const.com.br", "sec": "Investimentos & Asset Mgmt", "note": ""}, {"n": "Conta Simples", "s": "contasimples.com", "sec": "Fintech & Pagamentos", "note": ""}, {"n": "Crescera Capital", "s": "cresceracapital.com", "sec": "Investimentos & Asset Mgmt", "note": ""}, {"n": "Criteria Invest", "s": "criteriainvest.com.br", "sec": "Investimentos & Asset Mgmt", "note": ""}, {"n": "Danone", "s": "danone.com", "sec": "Bens de Consumo", "note": ""}, {"n": "Daycoval", "s": "daycoval.com.br", "sec": "Bancos", "note": ""}, {"n": "Destrava Ai", "s": "destrava.ai", "sec": "Fintech & Pagamentos", "note": ""}, {"n": "Eletromidia", "s": "eletromidia.com.br", "sec": "Telecomunicações & Mídia", "note": "razão Publibanca"}, {"n": "Elogroup", "s": "elogroup.com.br", "sec": "Consultoria", "note": ""}, {"n": "Embraer", "s": "embraer.com", "sec": "Indústria & Energia", "note": "Aeroespacial"}, {"n": "Empiricus", "s": "empiricus.com.br", "sec": "Telecomunicações & Mídia", "note": "Research financeiro"}, {"n": "Enforce", "s": "enforce.com.br", "sec": "Investimentos & Asset Mgmt", "note": ""}, {"n": "Eng", "s": "eng.com.br", "sec": "Tecnologia & Software", "note": ""}, {"n": "Ericsson", "s": "ericsson.com.br", "sec": "Telecomunicações & Mídia", "note": ""}, {"n": "Erpflex", "s": "erpflex.com.br", "sec": "Tecnologia & Software", "note": ""}, {"n": "ER52", "s": "er52.com.br", "sec": "Consultoria", "note": "TI e RH"}, {"n": "Estímulo 2020", "s": "estimulo.org", "sec": "Governo, ONGs & Outros", "note": "ONG"}, {"n": "Exame", "s": "exame.com", "sec": "Telecomunicações & Mídia", "note": "razão Editora Valongo"}, {"n": "Falconi", "s": "falconi.com", "sec": "Consultoria", "note": ""}, {"n": "Fanatee", "s": "fanatee.com", "sec": "Tecnologia & Software", "note": "Games"}, {"n": "Fernanda Marques Arquitetos", "s": "fernandamarques.com.br", "sec": "Imobiliário & Construção", "note": "Arquitetura"}, {"n": "Fintalk", "s": "fintalk.ai", "sec": "Tecnologia & Software", "note": ""}, {"n": "Flash", "s": "flashapp.com.br", "sec": "Fintech & Pagamentos", "note": "Benefícios"}, {"n": "Fleury", "s": "fleury.com.br", "sec": "Saúde & Farmacêutico", "note": ""}, {"n": "Franklin Templeton", "s": "franklintempleton.com.br", "sec": "Investimentos & Asset Mgmt", "note": ""}, {"n": "Frontera Minerals", "s": "fronteraminerals.com", "sec": "Indústria & Energia", "note": "Mineração"}, {"n": "G2 Brasil", "s": "g2brasil.com", "sec": "Tecnologia & Software", "note": ""}, {"n": "Gaia Data", "s": "gaiadigital.com.br", "sec": "Tecnologia & Software", "note": ""}, {"n": "Galápagos Capital", "s": "galapagoscapital.com", "sec": "Investimentos & Asset Mgmt", "note": ""}, {"n": "Genial Investimentos", "s": "genialinstitucional.com.br", "sec": "Investimentos & Asset Mgmt", "note": ""}, {"n": "Gerdau", "s": "gerdau.com.br", "sec": "Indústria & Energia", "note": "Siderurgia"}, {"n": "Giroo", "s": "giroodigital.com.br", "sec": "Tecnologia & Software", "note": ""}, {"n": "GM Financial", "s": "gmfinancial.com.br", "sec": "Bancos", "note": "Banco GM"}, {"n": "Goldman Sachs", "s": "goldmansachs.com", "sec": "Bancos", "note": ""}, {"n": "Greystar", "s": "greystar.com", "sec": "Imobiliário & Construção", "note": ""}, {"n": "Grupo Elfa", "s": "grupoelfa.com.br", "sec": "Saúde & Farmacêutico", "note": "Medicamentos"}, {"n": "Grupo Globo", "s": "grupoglobo.globo.com", "sec": "Telecomunicações & Mídia", "note": ""}, {"n": "Hakutaku", "s": "hakutaku.ai", "sec": "Tecnologia & Software", "note": "Dados"}, {"n": "Hashdex", "s": "hashdex.com", "sec": "Investimentos & Asset Mgmt", "note": "Crypto"}, {"n": "Heartman House", "s": "heartman-house.com.br", "sec": "Consultoria", "note": ""}, {"n": "Hubbie", "s": "hubbie.com.br", "sec": "Consultoria", "note": ""}, {"n": "I9 Advisory", "s": "i9advisory.com", "sec": "Consultoria", "note": ""}, {"n": "IBM", "s": "br.ibm.com", "sec": "Tecnologia & Software", "note": ""}, {"n": "iFood", "s": "ifood.com.br", "sec": "Tecnologia & Software", "note": "Foodtech"}, {"n": "Implanta", "s": "implantatecnologia.com.br", "sec": "Tecnologia & Software", "note": ""}, {"n": "Indigo Hive", "s": "indigohive.com.br", "sec": "Tecnologia & Software", "note": "Consultoria TI"}, {"n": "Interpag", "s": "interpag.com.br", "sec": "Fintech & Pagamentos", "note": "razão Pago"}, {"n": "Ipiranga", "s": "ipiranga.com.br", "sec": "Indústria & Energia", "note": "Combustíveis"}, {"n": "Itaú Unibanco", "s": "itau.com.br", "sec": "Bancos", "note": ""}, {"n": "J.P. Morgan", "s": "jpmorgan.com", "sec": "Bancos", "note": ""}, {"n": "Kapitalo", "s": "kapitalo.com.br", "sec": "Investimentos & Asset Mgmt", "note": ""}, {"n": "Kearney", "s": "kearney.com", "sec": "Consultoria", "note": "A.T. Kearney"}, {"n": "Kinea", "s": "kinea.com.br", "sec": "Investimentos & Asset Mgmt", "note": ""}, {"n": "Klubi", "s": "klubi.com.br", "sec": "Fintech & Pagamentos", "note": "Consórcios"}, {"n": "Lass Capital", "s": "lass.capital", "sec": "Investimentos & Asset Mgmt", "note": ""}, {"n": "Layers", "s": "layers.education", "sec": "Educação", "note": ""}, {"n": "LinkedIn", "s": "linkedin.com", "sec": "Tecnologia & Software", "note": ""}, {"n": "Liti Saúde", "s": "liti.com.br", "sec": "Saúde & Farmacêutico", "note": ""}, {"n": "LiveMode", "s": "livemode.com", "sec": "Telecomunicações & Mídia", "note": "Esporte"}, {"n": "LTS Investments", "s": "lts-investments.com", "sec": "Investimentos & Asset Mgmt", "note": ""}, {"n": "Magno Tech", "s": "magnotechgestao.com.br", "sec": "Consultoria", "note": ""}, {"n": "Mastercard", "s": "mastercard.com.br", "sec": "Fintech & Pagamentos", "note": ""}, {"n": "Melhora Mais", "s": "melhoramais.com.br", "sec": "Consultoria", "note": "Produção animal"}, {"n": "MetLife", "s": "metlife.com", "sec": "Investimentos & Asset Mgmt", "note": "Seguros"}, {"n": "Microsoft", "s": "microsoft.com", "sec": "Tecnologia & Software", "note": ""}, {"n": "Mileto", "s": "mileto.com.br", "sec": "Educação", "note": ""}, {"n": "Moat Capital", "s": "moat.com.br", "sec": "Investimentos & Asset Mgmt", "note": ""}, {"n": "MobiBrasil", "s": "mobibrasil.com", "sec": "Mobilidade & Logística", "note": "Transporte"}, {"n": "Mobly", "s": "mobly.com.br", "sec": "Varejo & E-commerce", "note": "Móveis"}, {"n": "Monetizze", "s": "monetizze.com.br", "sec": "Tecnologia & Software", "note": "Marketplace"}, {"n": "Morgan Stanley", "s": "morganstanley.com.br", "sec": "Bancos", "note": ""}, {"n": "Navi Capital", "s": "navi.com.br", "sec": "Investimentos & Asset Mgmt", "note": ""}, {"n": "Nokia", "s": "nokia.com", "sec": "Telecomunicações & Mídia", "note": ""}, {"n": "NSTECH", "s": "nstech.com.br", "sec": "Tecnologia & Software", "note": "Logística"}, {"n": "Nubank", "s": "nubank.com.br", "sec": "Fintech & Pagamentos", "note": ""}, {"n": "Núclea", "s": "nuclea.com.br", "sec": "Fintech & Pagamentos", "note": "ex-Cip"}, {"n": "Octa", "s": "octa.com.br", "sec": "Tecnologia & Software", "note": "Economia circular"}, {"n": "Olimpia Partners", "s": "olimpiapartners.com.br", "sec": "Consultoria", "note": ""}, {"n": "P&G", "s": "pg.com", "sec": "Bens de Consumo", "note": "Procter & Gamble"}, {"n": "Pan", "s": "bancopan.com.br", "sec": "Bancos", "note": "Banco Pan"}, {"n": "PepperLaw", "s": "pepperlaw.com.br", "sec": "Tecnologia & Software", "note": "Legaltech"}, {"n": "Petlove", "s": "petlove.com.br", "sec": "Varejo & E-commerce", "note": "Pet · razão PetSupermarket"}, {"n": "Playpiso", "s": "playpiso.com.br", "sec": "Varejo & E-commerce", "note": "Pisos"}, {"n": "Polígono Capital", "s": "poligono.com", "sec": "Investimentos & Asset Mgmt", "note": ""}, {"n": "Pragma", "s": "pragmabr.com.br", "sec": "Investimentos & Asset Mgmt", "note": ""}, {"n": "Prisma Capital", "s": "prismacapital.com", "sec": "Investimentos & Asset Mgmt", "note": ""}, {"n": "Prodam SP", "s": "prodam.sp.gov.br", "sec": "Governo, ONGs & Outros", "note": "TI da Prefeitura"}, {"n": "Provence Capital", "s": "provencecapital.com.br", "sec": "Investimentos & Asset Mgmt", "note": ""}, {"n": "PwC Strategy&", "s": "strategy.pwc.com/br/pt.html", "sec": "Consultoria", "note": ""}, {"n": "PX Ativos Judiciais", "s": "pxativosjudiciais.com.br", "sec": "Investimentos & Asset Mgmt", "note": "Jurídico"}, {"n": "QI Tech", "s": "qitech.com.br", "sec": "Fintech & Pagamentos", "note": ""}, {"n": "Qualcomm", "s": "qualcomm.com", "sec": "Telecomunicações & Mídia", "note": ""}, {"n": "Quantique M3", "s": "quantm3.com", "sec": "Investimentos & Asset Mgmt", "note": ""}, {"n": "QueroQuitar", "s": "queroquitar.com.br", "sec": "Fintech & Pagamentos", "note": ""}, {"n": "RBR Asset", "s": "rbrasset.com.br", "sec": "Investimentos & Asset Mgmt", "note": ""}, {"n": "Red Hat", "s": "redhat.com", "sec": "Tecnologia & Software", "note": ""}, {"n": "Rede", "s": "userede.com.br", "sec": "Fintech & Pagamentos", "note": "ex-Redecard"}, {"n": "Rentbrella", "s": "rentbrella.com", "sec": "Mobilidade & Logística", "note": ""}, {"n": "Rio Bravo", "s": "riobravo.com.br", "sec": "Investimentos & Asset Mgmt", "note": ""}, {"n": "Rivio", "s": "rivio.com.br", "sec": "Tecnologia & Software", "note": ""}, {"n": "Roland Berger", "s": "rolandberger.com", "sec": "Consultoria", "note": ""}, {"n": "Royal Canin", "s": "royalcanin.com", "sec": "Bens de Consumo", "note": "Pet food"}, {"n": "RXZ Investimentos", "s": "—", "sec": "Investimentos & Asset Mgmt", "note": ""}, {"n": "Safra", "s": "safra.com.br", "sec": "Bancos", "note": ""}, {"n": "Salesforce", "s": "salesforce.com", "sec": "Tecnologia & Software", "note": ""}, {"n": "Samsung", "s": "samsung.com.br", "sec": "Tecnologia & Software", "note": ""}, {"n": "Santander Asset Management", "s": "santanderassetmanagement.com.br", "sec": "Investimentos & Asset Mgmt", "note": ""}, {"n": "SBK Tecnologia", "s": "sbktecnologia.com.br", "sec": "Tecnologia & Software", "note": ""}, {"n": "Sbpar", "s": "sbpar.com", "sec": "Investimentos & Asset Mgmt", "note": ""}, {"n": "Schipper Engenharia", "s": "schipper.com.br", "sec": "Imobiliário & Construção", "note": ""}, {"n": "Seatic", "s": "seatic.com.br", "sec": "Tecnologia & Software", "note": ""}, {"n": "SENAC SP", "s": "sp.senac.br", "sec": "Educação", "note": ""}, {"n": "Serasa", "s": "serasa.com.br", "sec": "Fintech & Pagamentos", "note": "Crédito"}, {"n": "Serv Medical", "s": "servmedical.co", "sec": "Saúde & Farmacêutico", "note": ""}, {"n": "Shopper", "s": "shopper.com.br", "sec": "Varejo & E-commerce", "note": ""}, {"n": "SL Tools", "s": "sltools.com.br", "sec": "Tecnologia & Software", "note": ""}, {"n": "Somos Educação", "s": "somoseducacao.com.br", "sec": "Educação", "note": ""}, {"n": "Spectra Investimentos", "s": "spectrainvest.com", "sec": "Investimentos & Asset Mgmt", "note": ""}, {"n": "Sportheca", "s": "sportheca.com.br", "sec": "Tecnologia & Software", "note": "Esporte"}, {"n": "Stefanini", "s": "stefanini.com", "sec": "Tecnologia & Software", "note": ""}, {"n": "Stone", "s": "stone.com.br", "sec": "Fintech & Pagamentos", "note": ""}, {"n": "Strata Capital", "s": "stratacapital.com.br", "sec": "Investimentos & Asset Mgmt", "note": ""}, {"n": "SumUp", "s": "sumup.com.br", "sec": "Fintech & Pagamentos", "note": ""}, {"n": "Talisman AI", "s": "talisman.ai", "sec": "Tecnologia & Software", "note": "IA"}, {"n": "Taon", "s": "taon.app", "sec": "Tecnologia & Software", "note": ""}, {"n": "Telefônica / Vivo", "s": "telefonica.com.br", "sec": "Telecomunicações & Mídia", "note": ""}, {"n": "Thomson Reuters", "s": "thomsonreuters.com.br", "sec": "Telecomunicações & Mídia", "note": ""}, {"n": "Turim 21", "s": "turimbr.com", "sec": "Investimentos & Asset Mgmt", "note": ""}, {"n": "Turma do Jiló", "s": "turmadojilo.org", "sec": "Governo, ONGs & Outros", "note": "Associação"}, {"n": "Uber", "s": "uber.com", "sec": "Mobilidade & Logística", "note": ""}, {"n": "UBS", "s": "ubs.com", "sec": "Bancos", "note": "Corretora · Adm · UBS BB"}, {"n": "V-Analytics", "s": "v-analytics.com.br", "sec": "Consultoria", "note": ""}, {"n": "V.Tal", "s": "vtal.com", "sec": "Telecomunicações & Mídia", "note": "Rede neutra"}, {"n": "Vereda", "s": "vereda.com.br", "sec": "Tecnologia & Software", "note": ""}, {"n": "Vertigo", "s": "vertigofidc.com.br", "sec": "Investimentos & Asset Mgmt", "note": "FIDC"}, {"n": "Visagio", "s": "visagio.com/pt", "sec": "Consultoria", "note": ""}, {"n": "Vision Brazil", "s": "visionbrazil.com", "sec": "Investimentos & Asset Mgmt", "note": ""}, {"n": "VLABS", "s": "vlabs.com.br", "sec": "Tecnologia & Software", "note": "Data Science"}, {"n": "VLS Legal Capital", "s": "vlslegalcapital.com.br", "sec": "Investimentos & Asset Mgmt", "note": "Jurídico"}, {"n": "Vortx", "s": "vortx.com.br", "sec": "Investimentos & Asset Mgmt", "note": ""}, {"n": "Vos Investimentos", "s": "vosinvestimentos.com.br", "sec": "Investimentos & Asset Mgmt", "note": ""}, {"n": "Welhome", "s": "welhome.com.br", "sec": "Imobiliário & Construção", "note": ""}, {"n": "Wildlife Studios", "s": "wildlifestudios.com", "sec": "Tecnologia & Software", "note": "Games · razão AVL"}, {"n": "Wilson Sons", "s": "wilsonsons.com.br", "sec": "Mobilidade & Logística", "note": "Marítimo"}, {"n": "XP Investimentos", "s": "xp.com.br", "sec": "Investimentos & Asset Mgmt", "note": ""}, {"n": "Yamaha Motor", "s": "yamaha-motor.com.br", "sec": "Indústria & Energia", "note": ""}, {"n": "Z-Invest", "s": "z-invest.com.br", "sec": "Educação", "note": ""}];
+const setorCores = {"Bancos": "#2e2640", "Investimentos & Asset Mgmt": "#066d73", "Fintech & Pagamentos": "#ff4545", "Tecnologia & Software": "#90a5e5", "Consultoria": "#89cea5", "Varejo & E-commerce": "#e08e3c", "Bens de Consumo": "#c8516a", "Saúde & Farmacêutico": "#5fb37c", "Indústria & Energia": "#7d6dab", "Telecomunicações & Mídia": "#3877c2", "Educação": "#d49a3c", "Mobilidade & Logística": "#5b9bd5", "Imobiliário & Construção": "#a06959", "Governo, ONGs & Outros": "#757575"};
+
+// Group by letter
+const byLetter = {};
+for (const e of empresas) {
+  const L = e.n.charAt(0).toUpperCase();
+  if (!byLetter[L]) byLetter[L] = [];
+  byLetter[L].push(e);
+}
+const letters = Object.keys(byLetter).sort();
+
+// Group by sector
+const bySector = {};
+for (const e of empresas) {
+  if (!bySector[e.sec]) bySector[e.sec] = [];
+  bySector[e.sec].push(e);
+}
+const sectorsSorted = Object.keys(bySector).sort((a, b) => bySector[b].length - bySector[a].length || a.localeCompare(b));
+
+// Render Alpha
+const alphaRoot = document.getElementById('view-alpha');
+for (const L of letters) {
+  const items = byLetter[L];
+  const sec = document.createElement('div');
+  sec.className = 'letter-section';
+  const cards = items.map(e => {
+    const color = setorCores[e.sec] || '#757575';
+    const noteHtml = e.note ? `<div class="company-note">${e.note}</div>` : '';
+    return `<div class="company"><div class="company-name">${e.n}</div><div class="company-site">${e.s}</div>${noteHtml}<span class="sector-tag" style="background:${color}">${e.sec}</span></div>`;
+  }).join('');
+  sec.innerHTML = `<div class="letter-header"><div class="letter-mark">${L}</div><div class="letter-meta">${items.length} ${items.length===1?'empresa':'empresas'}</div></div><div class="companies">${cards}</div>`;
+  alphaRoot.appendChild(sec);
+}
+
+// Render Sector
+const sectorRoot = document.getElementById('view-sector');
+for (const S of sectorsSorted) {
+  const items = bySector[S];
+  const color = setorCores[S] || '#757575';
+  const sec = document.createElement('div');
+  sec.className = 'sector-section';
+  sec.style.borderLeftColor = color;
+  const cards = items.map(e => {
+    const noteHtml = e.note ? `<div class="company-note">${e.note}</div>` : '';
+    return `<div class="company" style="border-left-color:${color}"><div class="company-name">${e.n}</div><div class="company-site">${e.s}</div>${noteHtml}</div>`;
+  }).join('');
+  sec.innerHTML = `<div class="sector-header"><div class="sector-badge" style="background:${color}">${S}</div><div class="sector-meta">${items.length} ${items.length===1?'empresa':'empresas'}</div></div><div class="companies">${cards}</div>`;
+  sectorRoot.appendChild(sec);
+}
+
+// Stats
+document.getElementById('total').textContent = empresas.length;
+document.getElementById('letras').textContent = letters.length;
+document.getElementById('setores').textContent = sectorsSorted.length;
+document.getElementById('alphaCount').textContent = letters.length + ' letras';
+document.getElementById('sectorCount').textContent = sectorsSorted.length + ' setores';
+
+// Tab switching
+document.querySelectorAll('.tab').forEach(t => {
+  t.addEventListener('click', () => {
+    document.querySelectorAll('.tab').forEach(x => x.classList.remove('active'));
+    document.querySelectorAll('.view').forEach(x => x.classList.remove('active'));
+    t.classList.add('active');
+    document.getElementById('view-' + t.dataset.view).classList.add('active');
+  });
+});
+</script>
+</body>
+</html>
